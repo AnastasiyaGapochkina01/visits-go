@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Приветствие и статистика</title>
+<style>
+  body {
+    background-color: #007BFF;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 50px;
+  }
+</style>
+</head>
+<body>
+  <h1 id="greeting">Загрузка приветствия...</h1>
+  <p id="metrics">Загрузка метрик...</p>
+  <p id="visits">Загрузка посещений...</p>
+
+  <script>
+    fetch('/main')
+      .then(response => response.text())
+      .then(text => {
+        document.getElementById('greeting').textContent = text;
+      })
+      .catch(() => {
+        document.getElementById('greeting').textContent = 'Ошибка загрузки приветствия.';
+      });
+
+    fetch('/metrics')
+      .then(response => response.text())
+      .then(text => {
+        document.getElementById('metrics').textContent = text.trim();
+      })
+      .catch(() => {
+        document.getElementById('metrics').textContent = 'Ошибка загрузки метрик.';
+      });
+
+    fetch('/visits')
+      .then(response => response.text())
+      .then(text => {
+        document.getElementById('visits').textContent = text.trim();
+      })
+      .catch(() => {
+        document.getElementById('visits').textContent = 'Ошибка загрузки посещений.';
+      });
+  </script>
+</body>
+</html>
+
